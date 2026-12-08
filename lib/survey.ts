@@ -271,10 +271,12 @@ export const SURVEY: Page[] = [
         items: [
           {
             kind: "choice", id: "honesty",
-            text: "It is vital to our study that we only include responses from people who devoted their full attention. Your answer will NOT affect your payment. Should we use your data?",
+            // Reworded after the class pilot: 16/46 chose "no", often out of modesty.
+            // "no" now means a serious problem, not imperfect attention. Values unchanged.
+            text: "Your answer will NOT affect your payment or credit. You do not need to have been perfect: most people get distracted for a moment. Was there a SERIOUS problem with your participation (for example, you clicked through without reading, or did the study while doing something else)?",
             options: [
-              { value: "yes", label: "Yes, I paid full attention and my data should be used" },
-              { value: "no", label: "No, I was distracted and my data should not be used" },
+              { value: "yes", label: "No serious problem: please use my data" },
+              { value: "no", label: "Yes, there was a serious problem: please do NOT use my data" },
             ],
           },
           { kind: "text", id: "comments", text: "Any comments about the study or the platform? (optional)", optional: true, multiline: true },

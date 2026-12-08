@@ -110,6 +110,9 @@ export default function InstructionsPage() {
           <ModeChecklist mode={mode} />
           <div className="border border-gray-200 rounded-lg p-5 bg-white">
             <p className="text-xs font-medium text-gray-400 uppercase tracking-widest mb-3">How It Works</p>
+            <p className="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 mb-4">
+              <strong>Three agents, three separate, competing reports.</strong>{" "}Each agent writes its own complete report. The agents do not build on each other&apos;s work; they only critique each other&apos;s finished reports. You then choose one report to use.
+            </p>
             <p className="text-sm text-gray-600 leading-relaxed mb-4">
               In Competitive Mode, all three agents tackle the same task independently and simultaneously, each bringing a different writing style and perspective. An Orchestrator manages the full process: assigning the task, collecting outputs, and running a critique round in which the agents evaluate each other's work{mode === "competitive" ? ", and then selecting the strongest version" : ""}.
             </p>

@@ -488,8 +488,22 @@ export default function CompetitivePage() {
 
       <div className="mb-8" style={{ textAlign: "center" }}>
         <h1 className="text-xl font-semibold text-gray-900 mb-1">Competitive Mode</h1>
-        <p className="text-sm text-gray-500">The Orchestrator runs Agent A, B, and C in parallel and has them critique each other{showRec ? ", then recommends the best output" : ". You decide which output to use"}. You see the full conversation.</p>
+        <p className="text-sm text-gray-500">Three AI agents (A, B and C) each write their <strong className="text-gray-700">own competing report</strong>{" "}on the same task, then critique each other&apos;s reports.{showRec ? " The Orchestrator recommends one, but you choose which report to use." : " You choose which report to use."}</p>
       </div>
+
+      {/* Persistent reminder of the competitive structure (manipulation salience). */}
+      {phase !== "brief" && (
+        <div className="border border-amber-200 bg-amber-50 rounded-lg px-4 py-3 mb-4 flex items-center gap-3">
+          <div className="flex gap-1 flex-shrink-0" aria-hidden>
+            <span className="w-6 h-6 rounded bg-blue-100 text-blue-800 text-xs font-semibold flex items-center justify-center">A</span>
+            <span className="w-6 h-6 rounded bg-emerald-100 text-emerald-800 text-xs font-semibold flex items-center justify-center">B</span>
+            <span className="w-6 h-6 rounded bg-violet-100 text-violet-800 text-xs font-semibold flex items-center justify-center">C</span>
+          </div>
+          <p className="text-sm text-amber-900">
+            <strong>3 separate, competing reports.</strong>{" "}Each agent wrote its own report independently. The agents did not build on each other&apos;s work; they only critiqued each other&apos;s finished reports.
+          </p>
+        </div>
+      )}
 
       {/* Brief phase */}
       {phase === "brief" && (
@@ -610,7 +624,7 @@ export default function CompetitivePage() {
           </svg>
           <div style={{ textAlign: "center" }}>
             <p className="text-sm font-medium text-gray-700">Orchestrator is running the competition…</p>
-            <p className="text-xs text-gray-400 mt-1">Agents are generating outputs and critiquing each other{showRec ? ", and the Orchestrator is selecting the strongest report" : ""}. This takes about a minute.</p>
+            <p className="text-xs text-gray-400 mt-1">Agents A, B and C are each writing their own competing report, then critiquing the other two{showRec ? ", and the Orchestrator is selecting the strongest report" : ""}. This takes about a minute.</p>
           </div>
         </div>
       )}
@@ -656,7 +670,7 @@ export default function CompetitivePage() {
           {/* Agent outputs (collapsible) */}
           <div className="border border-gray-200 rounded-lg overflow-hidden mb-4">
             <div className="px-5 py-3 border-b border-gray-100 bg-gray-50">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-widest">Agent Outputs &amp; Critiques</p>
+              <p className="text-xs font-medium text-gray-500 uppercase tracking-widest">Three Competing Reports &amp; Critiques</p>
             </div>
             {currentRound.agentOutputs.map((agent) => (
               <div key={agent.id} className="border-b border-gray-100 last:border-0">
