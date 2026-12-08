@@ -167,10 +167,11 @@ Format: One short paragraph on the first report, then one short paragraph on the
     const letter = String(decision.selectedAgent ?? "").trim().toUpperCase().replace(/^AGENT\s*/, "");
     const recommendedId = letter === "B" ? 2 : letter === "C" ? 3 : 1;
 
-    const outputs = [outputA, outputB, outputC];
-    // Seeded-error manipulation: the error is placed in the report the
-    // orchestrator selected (after critiques, so it is held constant).
-    if (seedError) outputs[recommendedId - 1] = injectSeededError(outputs[recommendedId - 1]);
+    // Seeded-error manipulation: the SAME error is placed in all three reports
+    // (after critiques and the orchestrator's pick, so neither is affected).
+    // Choosing a different draft therefore cannot remove the error: removing it
+    // requires detecting it, exactly as in the single and collaborative arms.
+    const outputs = [outputA, outputB, outputC].map((o) => (seedError ? injectSeededError(o) : o));
     const finalVersion = outputs[recommendedId - 1];
 
     if (recommend) {
